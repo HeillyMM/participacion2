@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <div>
+        <h2 class="m-0" style="color: #FFFFFF; font-weight: 800;">Listado de Personas</h2>
+    </div>
+    <a href="/create" class="btn-modern text-decoration-none">
+        <i class="bi bi-person-plus-fill me-2"></i> Nuevo registro
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th class="ps-3" style="color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;">ID</th>
+                <th style="color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;">Nombre Completo</th>
+                <th style="color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;">Teléfono</th>
+                <th style="color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;">Nacimiento</th>
+                <th class="text-end pe-3" style="color: var(--text-muted); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px;">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in personas %}
+            <tr style="border-color: var(--border-color);">
+                <td class="ps-3" style="color: #94A3B8;">#{{item.id}}</td>
+                <td>
+                    <span class="fw-bold" style="color: #FFFFFF;">{{item.nombre}}</span>
+                </td>
+                <td>
+                    <span style="color: #FFFFFF;">
+                        <i class="bi bi-telephone me-2" style="color: #FF8E53;"></i>{{item.telefono}}
+                    </span>
+                </td>
+                <td>
+                    <span style="color: #FFFFFF;">
+                        <i class="bi bi-calendar3 me-2" style="color: var(--text-muted);"></i>{{item.fecha_nac}}
+                    </span>
+                </td>
+                <td class="text-end pe-3">
+                    <a href="/edit/{{item.id}}" class="link-action edit-link me-4">
+                        <i class="bi bi-pencil-square me-1"></i> Editar
+                    </a>
+                    <a href="/delete/{{item.id}}" 
+                       class="link-action delete-link" 
+                       onclick="return(confirm('¿Seguro que deseas eliminar a {{item.nombre}}?'))">
+                        <i class="bi bi-trash3 me-1"></i> Eliminar
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if not personas %}
+<div class="text-center py-5 mt-4" style="background: rgba(255,255,255,0.02); border: 1px dashed var(--border-color); border-radius: 20px;">
+    <i class="bi bi-clipboard2-x display-4 text-muted mb-3 d-block"></i>
+    <p style="color: #FFFFFF; font-size: 1.1rem;">No hay registros disponibles</p>
+    <p class="text-muted mb-4">Comienza agregando a alguien al sistema.</p>
+    <a href="/create" class="link-action edit-link">Hacer primer registro</a>
+</div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <div>
+                <h2 class="m-0" style="color: #FFFFFF;">Nuevo Registro</h2>
+                <p class="text-muted small mb-0">Ingresa los datos para la nueva alta.</p>
+            </div>
+        </div>
+
+        <form action="/save" method="post">
+            <div class="row g-4">
+                <div class="col-12">
+                    <label><i class="bi bi-person me-2"></i>Nombre Completo</label>
+                    <input type="text" class="form-control" name="nombre" placeholder="Nombre de la persona" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label><i class="bi bi-telephone me-2"></i>Teléfono</label>
+                    <input type="text" class="form-control" name="telefono" placeholder="Ej. 78793183" required>
+                </div>
+
+                <div class="col-md-6">
+                    <label><i class="bi bi-calendar-event me-2"></i>Fecha de Nacimiento</label>
+                    <input type="date" class="form-control" style="color-scheme: dark;" name="fecha_nac" required>
+                </div>
+
+                <div class="col-12 mt-5 pt-4" style="border-top: 1px solid var(--border-color);">
+                    <div class="d-flex justify-content-end gap-3">
+                        <a href="/" class="link-action delete-link py-2">Cancelar</a>
+                        <button type="submit" class="btn-modern">Guardar Registro</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
